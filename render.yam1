@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: shadow-mail-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: BOT_TOKEN
+        sync: false # هتحط التوكن يدوياً في لوحة تحكم Render
+      - key: RENDER_EXTERNAL_URL
+        sync: false # هتحط رابط Render بتاعك هنا
+      - key: CHANNEL_ID
+        sync: false # هتحط معرف قناتك هنا (مثلاً @MyChannel)
